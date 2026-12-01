@@ -1,0 +1,18 @@
+version: 1.0
+runtime: nodejs22
+build:
+  commands:
+    build:
+      - npm install --no-audit --no-fund
+      - npm run build
+run:
+  runtime-version: 22
+  command: node server.ts
+  network:
+    port: 3000
+    env: PORT
+  env:
+    - name: NODE_ENV
+      value: production
+    - name: PORT
+      value: "3000"

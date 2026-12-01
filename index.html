@@ -1,0 +1,2581 @@
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Motel Pedra — Privacidad, descanso y alberca climatizada en Aguascalientes</title>
+  <meta name="description" content="Motel Pedra en Av. Tecnológico 902, Aguascalientes. 36 habitaciones con cochera eléctrica privada, jacuzzi, alberca climatizada y disponibilidad en tiempo real." />
+  <meta property="og:title" content="Motel Pedra — Aguascalientes" />
+  <meta property="og:description" content="Privacidad, descanso y alberca climatizada en Aguascalientes. Consulta disponibilidad en vivo, tarifas transparentes y ruta directa." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0B0D11" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0D11',
+            charcoal: '#14171F',
+            graphite: '#1B1F2A',
+            gold: {
+              DEFAULT: '#D4AF37',
+              hover: '#E2C04C',
+              muted: 'rgba(212, 175, 55, 0.14)',
+            },
+          },
+          transitionTimingFunction: {
+            'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #0B0D11;
+      color: #F4F5F7;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .text-balance {
+      text-wrap: balance;
+    }
+    .dark-map-frame {
+      filter: invert(91%) hue-rotate(180deg) brightness(93%) contrast(91%) saturate(85%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#F4F5F7] selection:bg-gold selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- 1. BARRA SUPERIOR DE ESTADO EN VIVO (STICKY, COMPACTA PARA MÓVIL <= 15% VH) -->
+  <div id="live-status-bar" role="status" aria-live="polite" class="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur-md border-b border-white/[0.08] transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 sm:gap-4 min-h-[50px]">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="live-status-icon-wrap" class="shrink-0 flex items-center justify-center w-6 h-6 rounded-md bg-emerald-500/15 text-emerald-400">
+          <i id="live-status-icon" data-lucide="check-circle-2" class="w-4 h-4"></i>
+        </span>
+        <p id="live-status-text" class="text-xs sm:text-sm font-medium text-[#F4F5F7] truncate sm:whitespace-normal leading-tight">
+          DISPONIBILIDAD INMEDIATA • Suites con alberca y jacuzzi listas
+        </p>
+      </div>
+
+      <button
+        id="alert-subscribe-btn"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-white/[0.12] bg-charcoal hover:bg-graphite text-xs font-medium text-[#E5E7EB] hover:text-gold hover:border-gold/40 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold whitespace-nowrap"
+        aria-pressed="false"
+      >
+        <i id="alert-btn-icon" data-lucide="bell" class="w-3.5 h-3.5 text-gold shrink-0"></i>
+        <span id="alert-btn-label" class="hidden sm:inline">Recibir alertas de disponibilidad</span>
+        <span id="alert-btn-label-mobile" class="sm:hidden">Alertas</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL (3 ZONAS LIMPIAS) -->
+  <header class="w-full border-b border-white/[0.06] bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <!-- Zona 1: Wordmark -->
+      <a href="#inicio" class="text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+        Motel <span class="text-gold">Pedra</span>
+      </a>
+
+      <!-- Zona 2: Navegación -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#A1A8B8]">
+        <a href="#promocion" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Promoción</a>
+        <a href="#habitaciones" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Habitaciones</a>
+        <a href="#fidelidad" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Fidelidad</a>
+        <a href="#opiniones" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Opiniones</a>
+        <a href="#ubicacion" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Ubicación</a>
+      </nav>
+
+      <!-- Zona 3: 1 Acción Primaria -->
+      <div class="shrink-0">
+        <a
+          href="tel:+524499742929"
+          class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-charcoal hover:bg-graphite border border-white/[0.1] hover:border-gold/40 text-xs sm:text-sm font-semibold text-white transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        >
+          <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i>
+          <span class="tabular-nums">449 974 2929</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="flex-1">
+
+    <!-- 2. HERO SECTION (PORTADA) -->
+    <section class="relative overflow-hidden border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+
+          <!-- Columna de contenido -->
+          <div class="lg:col-span-6 flex flex-col justify-center">
+            <p class="text-xs sm:text-sm font-medium text-gold tracking-wide mb-3">
+              Av. Tecnológico 902 · Aguascalientes, Ags.
+            </p>
+
+            <h1 class="text-[clamp(2.125rem,4.2vw,3.5rem)] font-bold tracking-tight leading-[1.08] text-white text-balance mb-5">
+              Privacidad, descanso y alberca climatizada en Aguascalientes.
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#A1A8B8] leading-relaxed max-w-xl mb-8">
+              36 habitaciones con cochera eléctrica privada, discreción total 24/7, tina de hidromasaje y limpieza certificada para disfrutar sin prisas ni contratiempos.
+            </p>
+
+            <!-- Botones principales CTA (Touch-friendly mobile-first) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Motel+Pedra,+Av.+Tecnol%C3%B3gico+902,+Ojocaliente,+20263+Aguascalientes,+Ags."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm sm:text-base transition-all duration-150 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+              >
+                <i data-lucide="navigation" class="w-4 h-4 shrink-0"></i>
+                <span>Cómo llegar (Google Maps)</span>
+              </a>
+
+              <a
+                href="#habitaciones"
+                class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3.5 rounded-xl bg-charcoal hover:bg-graphite border border-white/[0.12] hover:border-gold/50 text-white font-semibold text-sm sm:text-base transition-all duration-150 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <span>Ver habitaciones y precios</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 text-gold shrink-0"></i>
+              </a>
+            </div>
+
+            <!-- Cinta de prueba social (Tipografía limpia sin píldoras) -->
+            <div class="pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#D1D5DB] tabular-nums">
+              <div class="inline-flex items-center gap-1.5 font-semibold text-white">
+                <span class="text-gold">4.3 ★</span>
+                <span class="font-normal text-[#A1A8B8]">(+775 opiniones en Google)</span>
+              </div>
+              <span class="text-white/20" aria-hidden="true">·</span>
+              <span>36 Habitaciones con cochera</span>
+              <span class="text-white/20" aria-hidden="true">·</span>
+              <span>Servicio 24 hrs</span>
+            </div>
+          </div>
+
+          <!-- Columna visual -->
+          <div class="lg:col-span-6 flex">
+            <div class="relative w-full min-h-[260px] sm:min-h-[360px] lg:min-h-full rounded-2xl overflow-hidden border border-white/[0.08] bg-gradient-to-br from-charcoal via-[#181C26] to-obsidian">
+              <!-- Fallback arquitectónico en caso de error de carga -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center text-[#6E7687]" aria-hidden="true">
+                <i data-lucide="waves" class="w-10 h-10 text-gold/40 mb-3"></i>
+                <span class="text-sm font-medium text-[#A1A8B8]">Motel Pedra · Suites con alberca climatizada</span>
+              </div>
+              <img
+                id="hero-main-img"
+                src="src/assets/images/motel_pedra_fachada.jpg"
+                alt="Fachada nocturna real de Motel Pedra en Av. Tecnológico 902, Aguascalientes"
+                referrerPolicy="no-referrer"
+                onerror="this.style.display='none'"
+                class="relative z-10 w-full h-full object-cover transition-opacity duration-200"
+              />
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-4 left-4 right-4 z-30 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#E5E7EB]">
+                <span id="hero-img-caption" class="font-medium">Fachada principal · Av. Tecnológico 902</span>
+                <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-obsidian/85 backdrop-blur-sm border border-white/[0.12]">
+                  <button
+                    type="button"
+                    data-hero-src="src/assets/images/motel_pedra_fachada.jpg"
+                    data-hero-alt="Fachada nocturna real de Motel Pedra en Av. Tecnológico 902, Aguascalientes"
+                    data-hero-caption="Fachada principal · Av. Tecnológico 902"
+                    class="hero-photo-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-gold text-obsidian transition-colors whitespace-nowrap"
+                  >
+                    Fachada
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-src="src/assets/images/motel_pedra_cocheras.jpg"
+                    data-hero-alt="Cocheras privadas con portón eléctrico de Motel Pedra Aguascalientes"
+                    data-hero-caption="Cocheras eléctricas privadas · Discreción 24/7"
+                    class="hero-photo-tab px-2.5 py-1 rounded-md text-xs font-medium text-[#D1D5DB] hover:text-white transition-colors whitespace-nowrap"
+                  >
+                    Cocheras
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE PROMOCIONES DEL DÍA (DINÁMICA) -->
+    <section id="promocion" class="py-10 sm:py-12 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-gold">
+              <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+              <span>Promoción Vigente del Día</span>
+            </div>
+            <h2 id="promo-title" class="text-xl sm:text-2xl font-bold text-white text-balance leading-snug">
+              Estancia Extendida de 12 Horas de domingo a jueves en habitaciones seleccionadas
+            </h2>
+            <p id="promo-description" class="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
+              Aprovecha el doble de tiempo para tu descanso con cochera eléctrica privada, acceso directo y total discreción. Válida en llegada directa de domingo a jueves.
+            </p>
+          </div>
+
+          <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+            <a
+              href="tel:+524499742929"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-graphite hover:bg-[#242938] border border-gold/40 text-sm font-semibold text-gold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
+              <span>Consultar vigencia</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE HABITACIONES CON TARIFAS REALES E INSIGNIAS DE DISPONIBILIDAD -->
+    <section id="habitaciones" class="py-14 sm:py-20 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold tracking-wide text-gold mb-2">Tarifas Transparentes</p>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white text-balance">
+              Nuestras Habitaciones y Suites
+            </h2>
+          </div>
+
+          <div class="bg-charcoal border border-white/[0.08] rounded-xl px-4 py-3.5 text-xs sm:text-sm text-[#D1D5DB] max-w-lg">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+              <p class="leading-relaxed">
+                Estancia estándar de <strong class="text-white font-semibold">12 hrs de domingo a jueves</strong> y <strong class="text-white font-semibold">6 hrs viernes, sábado y días festivos</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid de 4 habitaciones renderizado dinámicamente desde el estado -->
+        <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. PROGRAMA DE FIDELIZACIÓN 100% ANÓNIMO (SIN DATOS PERSONALES) -->
+    <section id="fidelidad" class="py-14 sm:py-20 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-charcoal border border-white/[0.08] rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-gold">
+                <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
+                <span>Fidelidad 100% Anónima · Cero Datos Personales</span>
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
+                Pase Discreto Pedra: acumula visitas sin registrarte
+              </h2>
+
+              <p class="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
+                Tu privacidad es total: <strong class="text-white font-semibold">no pedimos nombre, teléfono, correo, placas ni ubicación</strong>. Solo generas un código aleatorio anónimo para sellar tus estancias en recepción.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm">
+                <div class="bg-obsidian/80 border border-white/[0.06] rounded-xl p-3.5 flex items-start gap-2.5">
+                  <i data-lucide="award" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Cada 5 visitas</p>
+                    <p class="text-[#A1A8B8] mt-0.5">1 hora extra de cortesía o $150 MXN de descuento en suite con jacuzzi o alberca.</p>
+                  </div>
+                </div>
+                <div class="bg-obsidian/80 border border-white/[0.06] rounded-xl p-3.5 flex items-start gap-2.5">
+                  <i data-lucide="eye-off" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Sin rastro personal</p>
+                    <p class="text-[#A1A8B8] mt-0.5">En la base de datos solo existe un identificador cifrado y el conteo de sellos.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <!-- Estado A: Sin pase guardado en este dispositivo -->
+              <div id="loyalty-empty-state" class="bg-obsidian border border-white/[0.08] rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="space-y-2">
+                  <p class="text-sm font-semibold text-white">Obtén tu código discreto al instante</p>
+                  <p class="text-xs text-[#A1A8B8] leading-relaxed">
+                    Guarda o anota tu código <span class="text-gold font-semibold">PDR-XXXX-XXXX</span> y menciónalo por intercomunicador o en cochera al llegar.
+                  </p>
+                </div>
+
+                <button
+                  id="loyalty-create-btn"
+                  type="button"
+                  class="w-full inline-flex items-center justify-center gap-2 min-h-[50px] px-5 py-3 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm sm:text-base transition-all duration-150 active:scale-[0.98]"
+                >
+                  <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                  <span>Generar Pase Discreto</span>
+                </button>
+
+                <div class="pt-4 border-t border-white/[0.08]">
+                  <form id="loyalty-lookup-form" class="space-y-2.5">
+                    <label for="loyalty-code-input" class="block text-xs font-medium text-[#A1A8B8]">
+                      ¿Ya tienes código? Consúltalo o vincúlalo aquí
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                      <input
+                        id="loyalty-code-input"
+                        type="text"
+                        maxlength="13"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="PDR-XXXX-XXXX"
+                        class="flex-1 min-h-[46px] px-3.5 py-2 rounded-xl bg-charcoal border border-white/[0.12] focus:border-gold focus:outline-none text-sm font-semibold uppercase tracking-wider text-white tabular-nums"
+                      />
+                      <button
+                        id="loyalty-lookup-submit"
+                        type="submit"
+                        class="min-h-[46px] px-5 py-2.5 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.12] text-sm font-semibold text-white transition-colors whitespace-nowrap"
+                      >
+                        Consultar código
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Estado B: Pase Discreto Activo -->
+              <div id="loyalty-active-state" class="hidden bg-obsidian border border-gold/35 rounded-2xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-medium text-[#A1A8B8]">Tu código anónimo</p>
+                    <p id="loyalty-active-code" class="text-xl sm:text-2xl font-bold text-gold tracking-wider tabular-nums mt-0.5">PDR-0000-0000</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      id="loyalty-copy-btn"
+                      type="button"
+                      class="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg bg-charcoal hover:bg-graphite border border-white/[0.12] text-xs font-medium text-white transition-colors"
+                    >
+                      <i data-lucide="copy" class="w-3.5 h-3.5 text-gold"></i>
+                      <span>Copiar</span>
+                    </button>
+                    <button
+                      id="loyalty-refresh-btn"
+                      type="button"
+                      aria-label="Actualizar sellos"
+                      class="inline-flex items-center justify-center min-w-[38px] min-h-[38px] rounded-lg bg-charcoal hover:bg-graphite border border-white/[0.12] text-[#A1A8B8] hover:text-white transition-colors"
+                    >
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 5 Sellos Visuales -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-[#D1D5DB]">Sellos en este ciclo</span>
+                    <span id="loyalty-progress-label" class="font-semibold text-gold tabular-nums">0 / 5 visitas</span>
+                  </div>
+                  <div id="loyalty-stamps-grid" class="grid grid-cols-5 gap-2">
+                    <!-- Inyectado por JS -->
+                  </div>
+                  <p id="loyalty-totals-label" class="text-xs text-[#8891A5] tabular-nums">
+                    Visitas acumuladas: 0 · Recompensas canjeadas: 0
+                  </p>
+                </div>
+
+                <!-- Banner de Recompensa Disponible -->
+                <div id="loyalty-reward-banner" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-xs sm:text-sm text-emerald-300 flex items-start gap-2.5">
+                  <i data-lucide="gift" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                  <span id="loyalty-reward-text">¡Recompensa lista! Menciona este código en recepción para aplicarla.</span>
+                </div>
+
+                <div class="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs text-[#8891A5]">Menciona este código al llegar a cochera.</span>
+                  <button
+                    id="loyalty-forget-btn"
+                    type="button"
+                    class="text-xs font-medium text-[#A1A8B8] hover:text-red-300 underline-offset-4 hover:underline min-h-[36px]"
+                  >
+                    Ocultar de este navegador
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN DE OPINIONES VERIFICADAS -->
+    <section id="opiniones" class="py-14 sm:py-20 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs font-semibold tracking-wide text-gold mb-2">Opiniones Verificadas</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white text-balance">
+              Lo que destacan nuestros huéspedes
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-4 bg-charcoal border border-white/[0.08] rounded-xl px-5 py-3.5 shrink-0">
+            <span class="text-3xl font-bold text-white tabular-nums">4.3</span>
+            <div>
+              <div class="flex items-center gap-0.5 text-gold" aria-label="4.3 de 5 estrellas">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star-half" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-xs text-[#A1A8B8] mt-0.5 tabular-nums">+775 reseñas en Google</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Reseña 1: Limpieza impecable -->
+          <article class="bg-charcoal border border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-gold">Limpieza impecable</span>
+                <span class="text-xs text-[#A1A8B8] tabular-nums">5.0 ★</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#E5E7EB] leading-relaxed">
+                "Instalaciones muy modernas y limpieza impecable en baño, sábanas y tina. Entras directo a tu cochera privada sin esperar ni cruzarte con nadie."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#A1A8B8]">
+              <span class="font-semibold text-white">Carlos Mendoza</span>
+              <span>Reseña en Google</span>
+            </div>
+          </article>
+
+          <!-- Reseña 2: Temperatura de la alberca climatizada -->
+          <article class="bg-charcoal border border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-gold">Alberca climatizada</span>
+                <span class="text-xs text-[#A1A8B8] tabular-nums">5.0 ★</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#E5E7EB] leading-relaxed">
+                "Elegimos la Suite con Jacuzzi y Alberca y valió cada peso. La temperatura del agua estuvo deliciosa toda la noche y el ambiente es súper tranquilo."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#A1A8B8]">
+              <span class="font-semibold text-white">Sofía Hernández</span>
+              <span>Reseña en Google</span>
+            </div>
+          </article>
+
+          <!-- Reseña 3: Discreción y amabilidad del personal -->
+          <article class="bg-charcoal border border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-gold">Discreción y trato</span>
+                <span class="text-xs text-[#A1A8B8] tabular-nums">5.0 ★</span>
+              </div>
+              <p class="text-sm sm:text-base text-[#E5E7EB] leading-relaxed">
+                "Excelente discreción desde las cocheras eléctricas hasta el servicio a la habitación. El personal de recepción es muy amable y rápido."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#A1A8B8]">
+              <span class="font-semibold text-white">Alejandro Vargas</span>
+              <span>Reseña en Google</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. UBICACIÓN Y CONTACTO -->
+    <section id="ubicacion" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+          <!-- Datos de contacto y rutas directas -->
+          <div class="lg:col-span-5 bg-charcoal border border-white/[0.08] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-8">
+            <div class="space-y-6">
+              <div>
+                <p class="text-xs font-semibold tracking-wide text-gold mb-2">Ubicación y Contacto</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white text-balance">
+                  Llega directo y sin rodeos
+                </h2>
+              </div>
+
+              <div class="space-y-4 text-sm sm:text-base text-[#D1D5DB]">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Dirección</p>
+                    <p class="text-[#A1A8B8] leading-relaxed mt-0.5">
+                      Av. Tecnológico 902, Col. Ojocaliente, C.P. 20263, Aguascalientes, Ags.
+                      <span class="block text-xs text-[#8891A5] mt-1">(Entre Palma Mexicana y Miguel Hidalgo)</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="clock" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Horario de Atención</p>
+                    <p class="text-[#A1A8B8] mt-0.5">Abierto las 24 horas, los 365 días del año.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold text-white">Teléfono Recepción</p>
+                    <a href="tel:+524499742929" class="inline-block text-gold hover:text-gold-hover font-semibold text-lg tabular-nums mt-0.5 underline-offset-4 hover:underline">
+                      +52 449 974 2929
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones táctiles grandes (sin WhatsApp, sin formularios largos) -->
+            <div class="space-y-3 pt-4 border-t border-white/[0.08]">
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Motel+Pedra,+Av.+Tecnol%C3%B3gico+902,+Ojocaliente,+20263+Aguascalientes,+Ags."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2.5 min-h-[52px] px-5 py-3.5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm sm:text-base transition-all duration-150 active:scale-[0.98]"
+              >
+                <i data-lucide="map" class="w-4 h-4 shrink-0"></i>
+                <span>Abrir ruta en Google Maps</span>
+              </a>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href="https://waze.com/ul?q=Motel+Pedra+Av+Tecnologico+902+Aguascalientes&navigate=yes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.1] text-white font-semibold text-sm transition-colors"
+                >
+                  <i data-lucide="compass" class="w-4 h-4 text-gold shrink-0"></i>
+                  <span>Abrir en Waze</span>
+                </a>
+
+                <a
+                  href="tel:+524499742929"
+                  class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.1] text-white font-semibold text-sm transition-colors"
+                >
+                  <i data-lucide="phone-call" class="w-4 h-4 text-gold shrink-0"></i>
+                  <span>Llamar ahora</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa embebido en modo oscuro -->
+          <div class="lg:col-span-7 min-h-[340px] lg:min-h-full rounded-2xl overflow-hidden border border-white/[0.08] bg-charcoal relative flex flex-col">
+            <iframe
+              title="Mapa de ubicación Motel Pedra Aguascalientes"
+              src="https://maps.google.com/maps?q=Motel%20Pedra%20Av.%20Tecnol%C3%B3gico%20902%20Aguascalientes&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full min-h-[340px] flex-1 border-0 dark-map-frame"
+            ></iframe>
+            <div class="px-4 py-3 bg-charcoal border-t border-white/[0.08] flex items-center justify-between gap-4 text-xs text-[#A1A8B8]">
+              <span>Av. Tecnológico 902, Col. Ojocaliente, Aguascalientes</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Motel+Pedra+Av.+Tecnologico+902+Aguascalientes"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-gold hover:underline font-medium shrink-0"
+              >
+                Ampliar mapa
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER DISCRETO CON ACCESO ADMINISTRACIÓN -->
+  <footer class="border-t border-white/[0.08] bg-obsidian py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#8891A5]">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+        <span class="font-semibold text-white">Motel Pedra</span>
+        <span aria-hidden="true">·</span>
+        <span>Av. Tecnológico 902, Ojocaliente, Aguascalientes</span>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+524499742929" class="hover:text-gold transition-colors tabular-nums">+52 449 974 2929</a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="motel-pedra-proyecto.zip"
+          download="motel-pedra-proyecto.zip"
+          class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-white/[0.1] bg-charcoal hover:bg-graphite text-xs font-medium text-[#D1D5DB] hover:text-gold hover:border-gold/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold whitespace-nowrap"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5 text-gold"></i>
+          <span>Descargar proyecto (.zip)</span>
+        </a>
+
+        <button
+          id="open-admin-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs text-[#6E7687] hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg whitespace-nowrap"
+        >
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Acceso Administración</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES VISUALES (TOASTS) -->
+  <div id="toast-container" aria-live="assertive" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- 7. MODAL PANEL DE ADMINISTRACIÓN PRIVADO -->
+  <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl bg-charcoal border border-white/[0.12] rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+
+      <!-- Header del Modal -->
+      <div class="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shield-check" class="w-5 h-5 text-gold"></i>
+          <h3 id="admin-modal-title" class="text-base sm:text-lg font-bold text-white">Panel de Recepción — Motel Pedra</h3>
+        </div>
+        <button id="close-admin-btn" type="button" aria-label="Cerrar panel" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#A1A8B8] hover:text-white hover:bg-graphite transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Cuerpo del Modal -->
+      <div class="p-6 overflow-y-auto space-y-6">
+
+        <!-- Vista de Autenticación por PIN -->
+        <form id="admin-pin-form" class="space-y-4 max-w-sm mx-auto py-2">
+          <div class="text-center space-y-1.5">
+            <p id="admin-pin-heading" class="text-sm font-semibold text-white">Acceso exclusivo para Gerencia y Recepción</p>
+            <p id="admin-pin-subheading" class="text-xs text-[#A1A8B8]">Ingresa el PIN de seguridad para actualizar disponibilidad, promociones y sellos en todos los dispositivos.</p>
+          </div>
+
+          <div>
+            <label for="admin-pin-input" class="block text-xs font-medium text-[#A1A8B8] mb-1.5">PIN de acceso (4 a 12 caracteres)</label>
+            <input
+              id="admin-pin-input"
+              type="password"
+              inputmode="numeric"
+              minlength="4"
+              maxlength="12"
+              autocomplete="off"
+              placeholder="••••"
+              class="w-full min-h-[48px] px-4 rounded-xl bg-obsidian border border-white/[0.12] focus:border-gold focus:outline-none text-center text-xl tracking-[0.4em] font-bold text-white tabular-nums"
+              required
+            />
+            <p id="admin-pin-error" class="hidden text-xs text-red-400 mt-2 text-center">PIN incorrecto. Verifica e intenta de nuevo.</p>
+          </div>
+
+          <button
+            id="admin-pin-submit"
+            type="submit"
+            class="w-full min-h-[48px] px-5 py-3 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm transition-colors"
+          >
+            Desbloquear Panel
+          </button>
+
+          <div id="admin-forgot-wrap" class="text-center pt-1">
+            <button
+              id="admin-open-recovery-btn"
+              type="button"
+              class="text-xs font-medium text-[#A1A8B8] hover:text-gold underline-offset-4 hover:underline min-h-[36px]"
+            >
+              ¿Olvidaste el PIN? Recuperar acceso
+            </button>
+          </div>
+        </form>
+
+        <!-- Vista de Recuperación de PIN -->
+        <form id="admin-recovery-form" class="hidden space-y-4 max-w-sm mx-auto py-2">
+          <div class="text-center space-y-1.5">
+            <p class="text-sm font-semibold text-white">Recuperar acceso con Clave de Respaldo</p>
+            <p class="text-xs text-[#A1A8B8]">
+              Ingresa tu clave de recuperación (<span class="text-gold">PEDRA-XXXX-XXXX</span>) o la variable <code class="text-[#D1D5DB]">ADMIN_RECOVERY_CODE</code> del servidor para definir un nuevo PIN.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="admin-recovery-code" class="block text-xs font-medium text-[#A1A8B8] mb-1.5">Clave de recuperación</label>
+              <input
+                id="admin-recovery-code"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="PEDRA-XXXX-XXXX"
+                class="w-full min-h-[46px] px-3.5 rounded-xl bg-obsidian border border-white/[0.12] focus:border-gold focus:outline-none text-center text-sm font-bold uppercase tracking-wider text-white tabular-nums"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="admin-recovery-new-pin" class="block text-xs font-medium text-[#A1A8B8] mb-1.5">Nuevo PIN (4 a 12 caracteres)</label>
+              <input
+                id="admin-recovery-new-pin"
+                type="password"
+                inputmode="numeric"
+                minlength="4"
+                maxlength="12"
+                autocomplete="new-password"
+                placeholder="••••"
+                class="w-full min-h-[46px] px-3.5 rounded-xl bg-obsidian border border-white/[0.12] focus:border-gold focus:outline-none text-center text-lg tracking-[0.35em] font-bold text-white tabular-nums"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="admin-recovery-confirm-pin" class="block text-xs font-medium text-[#A1A8B8] mb-1.5">Confirmar nuevo PIN</label>
+              <input
+                id="admin-recovery-confirm-pin"
+                type="password"
+                inputmode="numeric"
+                minlength="4"
+                maxlength="12"
+                autocomplete="new-password"
+                placeholder="••••"
+                class="w-full min-h-[46px] px-3.5 rounded-xl bg-obsidian border border-white/[0.12] focus:border-gold focus:outline-none text-center text-lg tracking-[0.35em] font-bold text-white tabular-nums"
+                required
+              />
+            </div>
+
+            <p id="admin-recovery-error" class="hidden text-xs text-red-400 text-center"></p>
+          </div>
+
+          <button
+            id="admin-recovery-submit"
+            type="submit"
+            class="w-full min-h-[48px] px-5 py-3 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm transition-colors"
+          >
+            Restablecer PIN y Entrar
+          </button>
+
+          <div class="text-center">
+            <button
+              id="admin-back-to-pin-btn"
+              type="button"
+              class="text-xs font-medium text-[#A1A8B8] hover:text-white underline-offset-4 hover:underline min-h-[36px]"
+            >
+              Volver al ingreso con PIN
+            </button>
+          </div>
+        </form>
+
+        <!-- Vista de Clave de Recuperación Única tras Primer Setup -->
+        <div id="admin-setup-recovery-box" class="hidden max-w-md mx-auto bg-obsidian border border-gold/40 rounded-2xl p-5 space-y-4 text-center">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gold/15 text-gold mx-auto">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-sm font-bold text-white">PIN guardado · Guarda tu clave de recuperación</p>
+            <p class="text-xs text-[#A1A8B8] leading-relaxed">
+              Si alguna vez olvidas el PIN, necesitarás esta clave única. No se volverá a mostrar completa por seguridad.
+            </p>
+          </div>
+          <div class="bg-charcoal border border-white/[0.1] rounded-xl py-3 px-4">
+            <p id="admin-setup-recovery-value" class="text-lg font-bold text-gold tracking-wider tabular-nums select-all">PEDRA-XXXX-XXXX</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <button
+              id="admin-copy-setup-recovery-btn"
+              type="button"
+              class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.12] text-xs font-semibold text-white"
+            >
+              Copiar clave
+            </button>
+            <button
+              id="admin-continue-after-setup-btn"
+              type="button"
+              class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian text-xs font-semibold"
+            >
+              Continuar al panel
+            </button>
+          </div>
+        </div>
+
+        <!-- Vista de Controles del Dueño / Recepción -->
+        <div id="admin-controls" class="hidden space-y-6">
+
+          <!-- Barra de estado de BD y Pestañas -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8891A5]">
+              <span>Sincronización multi-dispositivo activa</span>
+              <span id="admin-storage-badge" class="font-medium text-gold">Base de datos conectada</span>
+            </div>
+
+            <div role="tablist" aria-label="Secciones de administración" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-obsidian p-1.5 rounded-xl border border-white/[0.08]">
+              <button type="button" role="tab" data-admin-tab="availability" class="admin-tab-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                Disponibilidad
+              </button>
+              <button type="button" role="tab" data-admin-tab="promos" class="admin-tab-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                Promociones
+              </button>
+              <button type="button" role="tab" data-admin-tab="loyalty" class="admin-tab-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                Fidelidad
+              </button>
+              <button type="button" role="tab" data-admin-tab="security" class="admin-tab-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+                Seguridad
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 1: DISPONIBILIDAD -->
+          <div data-admin-panel="availability" class="space-y-6">
+            <section class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-white">1. Semáforo General de Ocupación</h4>
+                <span class="text-xs text-[#A1A8B8]">Cambio inmediato en barra superior</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="admin-traffic-lights">
+                <button type="button" data-level="green" class="traffic-btn min-h-[52px] px-4 py-3 rounded-xl border text-left transition-all flex items-center gap-2.5 text-sm font-semibold">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Verde · Inmediata</span>
+                </button>
+                <button type="button" data-level="amber" class="traffic-btn min-h-[52px] px-4 py-3 rounded-xl border text-left transition-all flex items-center gap-2.5 text-sm font-semibold">
+                  <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Ámbar · Alta Demanda</span>
+                </button>
+                <button type="button" data-level="red" class="traffic-btn min-h-[52px] px-4 py-3 rounded-xl border text-left transition-all flex items-center gap-2.5 text-sm font-semibold">
+                  <i data-lucide="alert-octagon" class="w-4 h-4 text-red-400 shrink-0"></i>
+                  <span>Rojo · Lleno</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-5 border-t border-white/[0.08]">
+              <h4 class="text-sm font-bold text-white">2. Disponibilidad por Tipo de Habitación</h4>
+              <div id="admin-rooms-controls" class="space-y-3">
+                <!-- Inyectado por JS -->
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 2: PROMOCIONES E HISTORIAL -->
+          <div data-admin-panel="promos" class="hidden space-y-6">
+            <section class="space-y-4">
+              <h4 class="text-sm font-bold text-white">Publicar Promoción Vigente del Día</h4>
+              <div class="space-y-3">
+                <div>
+                  <label for="admin-promo-title" class="block text-xs font-medium text-[#A1A8B8] mb-1.5">Título de la promoción</label>
+                  <input
+                    id="admin-promo-title"
+                    type="text"
+                    class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-obsidian border border-white/[0.12] focus:border-gold focus:outline-none text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label for="admin-promo-desc" class="block text-xs font-medium text-[#A1A8B8] mb-1.5">Descripción / condiciones</label>
+                  <textarea
+                    id="admin-promo-desc"
+                    rows="3"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/[0.12] focus:border-gold focus:outline-none text-sm text-white resize-none"
+                  ></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    id="admin-save-promo-btn"
+                    type="button"
+                    class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm transition-colors"
+                  >
+                    Publicar Promoción
+                  </button>
+                  <button
+                    id="admin-reset-promo-btn"
+                    type="button"
+                    class="min-h-[44px] px-4 py-2.5 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.1] text-[#D1D5DB] font-medium text-sm transition-colors"
+                  >
+                    Restaurar predeterminada
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-5 border-t border-white/[0.08]">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-white">Historial de Promociones Publicadas</h4>
+                <button id="admin-refresh-promos-btn" type="button" class="text-xs font-medium text-gold hover:underline">
+                  Actualizar
+                </button>
+              </div>
+              <div id="admin-promo-history-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                <p class="text-xs text-[#8891A5]">Cargando historial de promociones...</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 3: FIDELIDAD ANÓNIMA EN RECEPCIÓN -->
+          <div data-admin-panel="loyalty" class="hidden space-y-5">
+            <div class="grid grid-cols-3 gap-2.5 text-center" id="admin-loyalty-stats">
+              <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3">
+                <p class="text-lg font-bold text-white tabular-nums" id="stat-passes">0</p>
+                <p class="text-[11px] text-[#8891A5]">Pases anónimos</p>
+              </div>
+              <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3">
+                <p class="text-lg font-bold text-gold tabular-nums" id="stat-visits">0</p>
+                <p class="text-[11px] text-[#8891A5]">Visitas selladas</p>
+              </div>
+              <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3">
+                <p class="text-lg font-bold text-emerald-400 tabular-nums" id="stat-redeemed">0</p>
+                <p class="text-[11px] text-[#8891A5]">Canjes</p>
+              </div>
+            </div>
+
+            <form id="admin-loyalty-form" class="space-y-3 bg-obsidian border border-white/[0.08] rounded-xl p-4">
+              <label for="admin-loyalty-code" class="block text-xs font-medium text-[#A1A8B8]">
+                Código discreto del huésped (sin datos personales)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="admin-loyalty-code"
+                  type="text"
+                  maxlength="13"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="PDR-XXXX-XXXX"
+                  class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-charcoal border border-white/[0.12] focus:border-gold focus:outline-none text-sm font-bold uppercase tracking-wider text-white tabular-nums"
+                  required
+                />
+                <button
+                  id="admin-loyalty-check-btn"
+                  type="submit"
+                  class="min-h-[44px] px-5 py-2 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.12] text-sm font-semibold text-white whitespace-nowrap"
+                >
+                  Consultar
+                </button>
+              </div>
+            </form>
+
+            <div id="admin-loyalty-result" class="hidden bg-obsidian border border-gold/35 rounded-xl p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs text-[#8891A5]">Código consultado</p>
+                  <p id="admin-loyalty-found-code" class="text-base font-bold text-gold tracking-wider tabular-nums">PDR-0000-0000</p>
+                </div>
+                <div class="text-right tabular-nums">
+                  <p class="text-xs text-[#8891A5]">Ciclo actual</p>
+                  <p id="admin-loyalty-cycle" class="text-sm font-bold text-white">0 / 5 sellos</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1A8B8] tabular-nums pt-2 border-t border-white/[0.06]">
+                <span id="admin-loyalty-total-visits">Visitas totales: 0</span>
+                <span id="admin-loyalty-available" class="font-semibold text-emerald-400">Recompensas disponibles: 0</span>
+                <span id="admin-loyalty-redeemed-count">Canjeadas: 0</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  id="admin-loyalty-stamp-btn"
+                  type="button"
+                  class="min-h-[46px] px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-sm transition-colors"
+                >
+                  +1 Sello de Visita
+                </button>
+                <button
+                  id="admin-loyalty-redeem-btn"
+                  type="button"
+                  class="min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-sm transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  Canjear Recompensa
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SEGURIDAD (CAMBIO Y RECUPERACIÓN DE PIN) -->
+          <div data-admin-panel="security" class="hidden space-y-6">
+            <div id="admin-env-pin-notice" class="hidden bg-obsidian border border-gold/30 rounded-xl p-4 text-xs text-[#D1D5DB] leading-relaxed">
+              El PIN actual está fijado mediante la variable de entorno <code class="text-gold">ADMIN_PIN</code> en el servidor. Para cambiarlo, actualiza esa variable en AWS / tu entorno y reinicia el servicio.
+            </div>
+
+            <div id="admin-db-security-controls" class="space-y-6">
+              <form id="admin-change-pin-form" class="space-y-3 bg-obsidian border border-white/[0.08] rounded-xl p-4">
+                <h4 class="text-sm font-bold text-white">Cambiar PIN de Administración</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="admin-current-pin" class="block text-xs text-[#A1A8B8] mb-1">PIN actual</label>
+                    <input
+                      id="admin-current-pin"
+                      type="password"
+                      inputmode="numeric"
+                      minlength="4"
+                      maxlength="12"
+                      autocomplete="current-password"
+                      class="w-full min-h-[42px] px-3 rounded-lg bg-charcoal border border-white/[0.12] focus:border-gold focus:outline-none text-sm text-white tabular-nums"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="admin-new-pin" class="block text-xs text-[#A1A8B8] mb-1">Nuevo PIN</label>
+                    <input
+                      id="admin-new-pin"
+                      type="password"
+                      inputmode="numeric"
+                      minlength="4"
+                      maxlength="12"
+                      autocomplete="new-password"
+                      class="w-full min-h-[42px] px-3 rounded-lg bg-charcoal border border-white/[0.12] focus:border-gold focus:outline-none text-sm text-white tabular-nums"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="admin-confirm-new-pin" class="block text-xs text-[#A1A8B8] mb-1">Confirmar nuevo</label>
+                    <input
+                      id="admin-confirm-new-pin"
+                      type="password"
+                      inputmode="numeric"
+                      minlength="4"
+                      maxlength="12"
+                      autocomplete="new-password"
+                      class="w-full min-h-[42px] px-3 rounded-lg bg-charcoal border border-white/[0.12] focus:border-gold focus:outline-none text-sm text-white tabular-nums"
+                      required
+                    />
+                  </div>
+                </div>
+                <p id="admin-change-pin-error" class="hidden text-xs text-red-400"></p>
+                <button
+                  id="admin-change-pin-submit"
+                  type="submit"
+                  class="min-h-[42px] px-5 py-2 rounded-xl bg-gold hover:bg-gold-hover text-obsidian font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  Actualizar PIN
+                </button>
+              </form>
+
+              <div class="bg-obsidian border border-white/[0.08] rounded-xl p-4 space-y-3">
+                <div class="space-y-1">
+                  <h4 class="text-sm font-bold text-white">Clave de Recuperación</h4>
+                  <p class="text-xs text-[#A1A8B8] leading-relaxed">
+                    Genera una nueva clave de respaldo si extraviaste la anterior. La clave anterior dejará de funcionar de inmediato.
+                  </p>
+                </div>
+                <button
+                  id="admin-regen-recovery-btn"
+                  type="button"
+                  class="min-h-[42px] px-4 py-2 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.12] text-xs sm:text-sm font-semibold text-white transition-colors"
+                >
+                  Generar nueva clave de recuperación
+                </button>
+                <div id="admin-new-recovery-output" class="hidden bg-charcoal border border-gold/40 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                  <span id="admin-new-recovery-value" class="text-sm font-bold text-gold tracking-wider tabular-nums select-all">PEDRA-XXXX-XXXX</span>
+                  <button
+                    id="admin-copy-new-recovery-btn"
+                    type="button"
+                    class="min-h-[34px] px-3 py-1 rounded-lg bg-graphite hover:bg-[#242938] text-xs font-semibold text-white"
+                  >
+                    Copiar clave
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-4">
+              <button id="admin-logout-btn" type="button" class="text-xs font-medium text-[#A1A8B8] hover:text-white underline-offset-4 hover:underline min-h-[40px]">
+                Bloquear sesión de recepción
+              </button>
+              <a
+                href="motel-pedra-proyecto.zip"
+                download="motel-pedra-proyecto.zip"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:underline underline-offset-4 min-h-[40px]"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Descargar código del proyecto (.zip)</span>
+              </a>
+            </div>
+            <button id="admin-done-btn" type="button" class="min-h-[44px] px-5 py-2 rounded-xl bg-graphite hover:bg-[#242938] text-white text-sm font-semibold border border-white/[0.1]">
+              Listo
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LÓGICA VANILLA JAVASCRIPT CON SINCRONIZACIÓN MULTI-DISPOSITIVO -->
+  <script>
+    (function () {
+      const CACHE_KEY = 'motel_pedra_state_cache_v2';
+      const ALERTS_KEY = 'motel_pedra_alerts_enabled';
+      const POLL_INTERVAL_MS = 3000;
+
+      const DEFAULT_PROMO = {
+        title: 'Estancia Extendida de 12 Horas de domingo a jueves en habitaciones seleccionadas',
+        description: 'Aprovecha el doble de tiempo para tu descanso con cochera eléctrica privada, acceso directo y total discreción. Válida en llegada directa de domingo a jueves.'
+      };
+
+      const ROOMS_CATALOG = [
+        {
+          id: 'estandar',
+          name: 'Habitación Estándar',
+          price: '$350 MXN',
+          featuredTag: '',
+          description: 'Cama matrimonial, cochera privada, TV por cable, Wi-Fi y aire acondicionado.',
+          extraNote: '',
+          image: 'src/assets/images/motel_pedra_estandar.jpg',
+          alt: 'Habitación Estándar real de Motel Pedra Aguascalientes con cama matrimonial e iluminación cálida'
+        },
+        {
+          id: 'junior',
+          name: 'Junior Suite con Jacuzzi',
+          price: '$600 MXN',
+          featuredTag: '',
+          description: 'Tina de hidromasaje con cromoterapia, cochera eléctrica, sillón del amor, room service.',
+          extraNote: '',
+          image: 'src/assets/images/motel_pedra_junior_jacuzzi.jpg',
+          alt: 'Junior Suite real con tina de hidromasaje y cama matrimonial en Motel Pedra Aguascalientes'
+        },
+        {
+          id: 'alberca',
+          name: 'Suite con Jacuzzi y Alberca',
+          price: '$1,100 MXN',
+          featuredTag: 'Más solicitada',
+          description: 'Alberca privada climatizada, tina de hidromasaje, área lounge y cochera privada.',
+          extraNote: '',
+          image: 'src/assets/images/pedra_suite_alberca_1795477130257.jpg',
+          alt: 'Suite con alberca privada climatizada y tina de hidromasaje estilo Motel Pedra Aguascalientes'
+        },
+        {
+          id: 'master',
+          name: 'Master Suite Doble con Alberca',
+          price: '$1,500 MXN',
+          featuredTag: '',
+          description: 'Dos camas matrimoniales, alberca privada climatizada y jacuzzi.',
+          extraNote: 'Nota discreta: Aplica cargo adicional por 3ra persona.',
+          image: 'src/assets/images/pedra_master_doble_dos_camas_1795477146013.jpg',
+          alt: 'Master Suite Doble con dos camas matrimoniales, alberca privada climatizada y jacuzzi en Motel Pedra'
+        }
+      ];
+
+      const OCCUPANCY_CONFIG = {
+        green: {
+          text: 'DISPONIBILIDAD INMEDIATA • Suites con alberca y jacuzzi listas',
+          icon: 'check-circle-2',
+          iconWrapClass: 'bg-emerald-500/15 text-emerald-400',
+          barBorderClass: 'border-emerald-500/25'
+        },
+        amber: {
+          text: 'ALTA DEMANDA • Últimas suites disponibles, consulta antes de venir',
+          icon: 'clock',
+          iconWrapClass: 'bg-amber-500/15 text-amber-400',
+          barBorderClass: 'border-amber-500/25'
+        },
+        red: {
+          text: 'OCUPACIÓN COMPLETA • Tiempo de espera estimado: 30 - 45 min',
+          icon: 'alert-octagon',
+          iconWrapClass: 'bg-red-500/15 text-red-400',
+          barBorderClass: 'border-red-500/30'
+        }
+      };
+
+      const ROOM_STATUS_CONFIG = {
+        'Disponible': {
+          textClass: 'text-emerald-400',
+          bgClass: 'bg-emerald-500/10 border-emerald-500/25',
+          icon: 'check-circle-2'
+        },
+        'Pocas unidades': {
+          textClass: 'text-amber-400',
+          bgClass: 'bg-amber-500/10 border-amber-500/25',
+          icon: 'clock'
+        },
+        'Llena': {
+          textClass: 'text-red-400',
+          bgClass: 'bg-red-500/10 border-red-500/25',
+          icon: 'x-circle'
+        }
+      };
+
+      function getFallbackState() {
+        const fallback = {
+          version: 0,
+          occupancy: 'green',
+          roomStatuses: {
+            estandar: 'Disponible',
+            junior: 'Disponible',
+            alberca: 'Pocas unidades',
+            master: 'Disponible'
+          },
+          promo: { ...DEFAULT_PROMO }
+        };
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return normalizeState(parsed, fallback);
+        } catch {
+          return fallback;
+        }
+      }
+
+      function normalizeState(raw, base = state) {
+        return {
+          version: typeof raw?.version === 'number' ? raw.version : (base?.version || 0),
+          occupancy: OCCUPANCY_CONFIG[raw?.occupancy] ? raw.occupancy : (base?.occupancy || 'green'),
+          roomStatuses: {
+            ...(base?.roomStatuses || {}),
+            ...(raw?.roomStatuses && typeof raw.roomStatuses === 'object' ? raw.roomStatuses : {})
+          },
+          promo: {
+            title: raw?.promo?.title || base?.promo?.title || DEFAULT_PROMO.title,
+            description: raw?.promo?.description || base?.promo?.description || DEFAULT_PROMO.description
+          }
+        };
+      }
+
+      const LOYALTY_STORAGE_KEY = 'pedra_discreet_pass';
+
+      let state = getFallbackState();
+      let hasHydratedFromServer = false;
+      let adminConfigured = true;
+      let hasEnvPin = false;
+      let hasRecoveryConfigured = false;
+      let storageEngine = 'local';
+      let adminToken = null;
+      let activeAdminTab = 'availability';
+      let promoHistory = [];
+      let adminLoyaltyPass = null;
+      let adminLoyaltyCode = '';
+      let loyaltyPassData = loadSavedLoyaltyPass();
+      let alertsEnabled = localStorage.getItem(ALERTS_KEY) === 'true';
+      let isSaving = false;
+
+      function loadSavedLoyaltyPass() {
+        try {
+          const raw = localStorage.getItem(LOYALTY_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.code === 'string' && parsed.pass) return parsed;
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveLoyaltyPassLocally(code, pass) {
+        loyaltyPassData = { code, pass };
+        try {
+          localStorage.setItem(LOYALTY_STORAGE_KEY, JSON.stringify(loyaltyPassData));
+        } catch {
+          // Ignorar errores de almacenamiento local
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(title, message, variant = 'gold') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const borderAccent = variant === 'green'
+          ? 'border-emerald-500/50'
+          : variant === 'red'
+          ? 'border-red-500/50'
+          : 'border-gold/50';
+        const iconColor = variant === 'green'
+          ? 'text-emerald-400'
+          : variant === 'red'
+          ? 'text-red-400'
+          : 'text-gold';
+        const iconName = variant === 'green' ? 'check-circle-2' : variant === 'red' ? 'alert-circle' : 'bell-ring';
+
+        toast.className = `pointer-events-auto bg-charcoal border ${borderAccent} rounded-xl p-4 shadow-2xl flex items-start gap-3 transition-all duration-200 translate-y-2 opacity-0`;
+        toast.innerHTML = `
+          <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0 mt-0.5"></i>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-white">${escapeHTML(title)}</p>
+            <p class="text-xs text-[#A1A8B8] mt-0.5 leading-relaxed">${escapeHTML(message)}</p>
+          </div>
+          <button type="button" aria-label="Cerrar aviso" class="text-[#8891A5] hover:text-white p-1 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        `;
+
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        container.appendChild(toast);
+        if (window.lucide) lucide.createIcons();
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 220);
+        }, 6500);
+      }
+
+      function dispatchGuestNotification(title, body, variant = 'green') {
+        if (!alertsEnabled) return;
+        showToast(title, body, variant);
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification(title, {
+              body,
+              tag: 'motel-pedra-availability-' + Date.now()
+            });
+          } catch {
+            // Silencioso si el navegador restringe el constructor Notification
+          }
+        }
+      }
+
+      function checkAndEmitCrossDeviceAlerts(prevState, nextState) {
+        if (!alertsEnabled || !hasHydratedFromServer) return;
+
+        if (prevState.occupancy === 'red' && nextState.occupancy === 'green') {
+          dispatchGuestNotification(
+            'Motel Pedra — ¡Disponibilidad Inmediata!',
+            'Acabamos de liberar suites con alberca y jacuzzi en Av. Tecnológico 902.',
+            'green'
+          );
+        } else if (prevState.occupancy === 'red' && nextState.occupancy === 'amber') {
+          dispatchGuestNotification(
+            'Motel Pedra — Últimas suites disponibles',
+            'Ya hay disponibilidad limitada. Consulta o ven directo a Av. Tecnológico 902.',
+            'gold'
+          );
+        } else if (prevState.occupancy === 'amber' && nextState.occupancy === 'green') {
+          dispatchGuestNotification(
+            'Motel Pedra — Disponibilidad Inmediata',
+            'Todas las categorías principales están listas para recibirte.',
+            'green'
+          );
+        }
+
+        const freedRooms = [];
+        for (const room of ROOMS_CATALOG) {
+          const prevRoom = prevState.roomStatuses?.[room.id];
+          const nextRoom = nextState.roomStatuses?.[room.id];
+          if (prevRoom === 'Llena' && (nextRoom === 'Disponible' || nextRoom === 'Pocas unidades')) {
+            freedRooms.push(`${room.name} (${nextRoom})`);
+          }
+        }
+        if (freedRooms.length > 0) {
+          dispatchGuestNotification(
+            'Suite disponible en Motel Pedra',
+            `Se liberó: ${freedRooms.join(', ')}.`,
+            'green'
+          );
+        }
+      }
+
+      function applyIncomingState(rawIncoming, fromServer = true) {
+        const prevState = state;
+        const nextState = normalizeState(rawIncoming, state);
+
+        const changed =
+          nextState.version !== prevState.version ||
+          nextState.occupancy !== prevState.occupancy ||
+          nextState.promo.title !== prevState.promo.title ||
+          nextState.promo.description !== prevState.promo.description ||
+          JSON.stringify(nextState.roomStatuses) !== JSON.stringify(prevState.roomStatuses);
+
+        if (fromServer) {
+          if (hasHydratedFromServer && changed) {
+            checkAndEmitCrossDeviceAlerts(prevState, nextState);
+          }
+          hasHydratedFromServer = true;
+        }
+
+        state = nextState;
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignorar errores de almacenamiento
+        }
+
+        if (changed || !hasHydratedFromServer) {
+          renderAll();
+        }
+      }
+
+      async function fetchRemoteState(silent = true) {
+        try {
+          const res = await fetch('/api/state', {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (typeof data.adminConfigured === 'boolean') adminConfigured = data.adminConfigured;
+          if (typeof data.hasEnvPin === 'boolean') hasEnvPin = data.hasEnvPin;
+          if (typeof data.hasRecoveryConfigured === 'boolean') hasRecoveryConfigured = data.hasRecoveryConfigured;
+          if (typeof data.storageEngine === 'string') storageEngine = data.storageEngine;
+          updatePinFormMode();
+          if (data.state) {
+            applyIncomingState(data.state, true);
+          }
+          return data;
+        } catch {
+          if (!silent) {
+            showToast('Sin conexión con el servidor', 'No se pudo consultar el estado en vivo.', 'red');
+          }
+          return null;
+        }
+      }
+
+      async function pushMutationToServer(patch, feedbackTitle, feedbackMsg) {
+        if (!adminToken) {
+          lockAdminSession('Tu sesión expiró. Ingresa nuevamente el PIN.');
+          return false;
+        }
+        if (isSaving) return false;
+        isSaving = true;
+
+        try {
+          const res = await fetch('/api/state', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${adminToken}`
+            },
+            body: JSON.stringify(patch)
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            lockAdminSession(data.error || 'Sesión expirada. Ingresa nuevamente el PIN.');
+            return false;
+          }
+          if (!res.ok) {
+            showToast('Error al guardar', data.error || 'No se pudo actualizar el estado.', 'red');
+            return false;
+          }
+          if (Array.isArray(data.promotions)) {
+            promoHistory = data.promotions;
+            renderPromoHistory();
+          }
+          if (data.state) {
+            applyIncomingState(data.state, true);
+          }
+          if (feedbackTitle) {
+            showToast(feedbackTitle, feedbackMsg || 'Publicado para todos los dispositivos.', 'gold');
+          }
+          return true;
+        } catch {
+          showToast('Error de red', 'Verifica tu conexión e intenta de nuevo.', 'red');
+          return false;
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      function setupRealtimeSync() {
+        fetchRemoteState(true);
+
+        // SSE instantáneo cuando el servidor Node/Express lo soporta
+        if ('EventSource' in window) {
+          try {
+            const es = new EventSource('/api/stream');
+            es.onmessage = (event) => {
+              try {
+                const payload = JSON.parse(event.data);
+                if (payload?.state) {
+                  applyIncomingState(payload.state, true);
+                }
+              } catch {
+                // Ignorar mensajes malformados
+              }
+            };
+            es.onerror = () => {
+              // Si SSE falla por proxy, cerramos y continuamos con polling rápido
+              es.close();
+            };
+          } catch {
+            // Fallback al polling periódico
+          }
+        }
+
+        // Polling periódico universal de respaldo
+        setInterval(() => {
+          if (!document.hidden) {
+            fetchRemoteState(true);
+          }
+        }, POLL_INTERVAL_MS);
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) fetchRemoteState(true);
+        });
+        window.addEventListener('focus', () => fetchRemoteState(true));
+      }
+
+      // Render Barra Superior En Vivo
+      function renderLiveStatusBar() {
+        const cfg = OCCUPANCY_CONFIG[state.occupancy] || OCCUPANCY_CONFIG.green;
+        const bar = document.getElementById('live-status-bar');
+        const iconWrap = document.getElementById('live-status-icon-wrap');
+        const textEl = document.getElementById('live-status-text');
+
+        bar.className = `sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur-md border-b ${cfg.barBorderClass} transition-colors duration-200`;
+        iconWrap.className = `shrink-0 flex items-center justify-center w-6 h-6 rounded-md ${cfg.iconWrapClass}`;
+        iconWrap.innerHTML = `<i data-lucide="${cfg.icon}" class="w-4 h-4"></i>`;
+        textEl.textContent = cfg.text;
+      }
+
+      // Render Botón de Alertas
+      function renderAlertButton() {
+        const btn = document.getElementById('alert-subscribe-btn');
+        const labelDesktop = document.getElementById('alert-btn-label');
+        const labelMobile = document.getElementById('alert-btn-label-mobile');
+        const icon = document.getElementById('alert-btn-icon');
+
+        btn.setAttribute('aria-pressed', alertsEnabled ? 'true' : 'false');
+        if (alertsEnabled) {
+          btn.className = 'shrink-0 inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-gold/50 bg-gold/15 text-xs font-semibold text-gold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold whitespace-nowrap';
+          labelDesktop.textContent = 'Alertas activadas';
+          labelMobile.textContent = 'Activas';
+          icon.setAttribute('data-lucide', 'bell-ring');
+        } else {
+          btn.className = 'shrink-0 inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-white/[0.12] bg-charcoal hover:bg-graphite text-xs font-medium text-[#E5E7EB] hover:text-gold hover:border-gold/40 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold whitespace-nowrap';
+          labelDesktop.textContent = 'Recibir alertas de disponibilidad';
+          labelMobile.textContent = 'Alertas';
+          icon.setAttribute('data-lucide', 'bell');
+        }
+      }
+
+      // Render Promoción del Día
+      function renderPromo() {
+        document.getElementById('promo-title').textContent = state.promo.title;
+        document.getElementById('promo-description').textContent = state.promo.description;
+      }
+
+      // Render Catálogo de 4 Habitaciones
+      function renderRooms() {
+        const grid = document.getElementById('rooms-grid');
+        grid.innerHTML = ROOMS_CATALOG.map((room) => {
+          const status = state.roomStatuses[room.id] || 'Disponible';
+          const statusCfg = ROOM_STATUS_CONFIG[status] || ROOM_STATUS_CONFIG['Disponible'];
+          const isFull = status === 'Llena';
+
+          return `
+            <article class="bg-charcoal border ${room.featuredTag ? 'border-gold/40' : 'border-white/[0.08]'} rounded-2xl overflow-hidden flex flex-col transition-colors duration-150">
+              <div class="relative aspect-[4/3] w-full bg-gradient-to-br from-graphite via-charcoal to-obsidian overflow-hidden">
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#6E7687]" aria-hidden="true">
+                  <i data-lucide="bed-double" class="w-9 h-9 text-gold/35 mb-2"></i>
+                  <span class="text-xs font-medium text-[#A1A8B8]">${escapeHTML(room.name)}</span>
+                </div>
+                <img
+                  src="${room.image}"
+                  alt="${escapeHTML(room.alt)}"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onerror="this.style.display='none'"
+                  class="relative z-10 w-full h-full object-cover"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent z-20 pointer-events-none"></div>
+              </div>
+
+              <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      ${room.featuredTag ? `<p class="text-xs font-semibold text-gold mb-1">${escapeHTML(room.featuredTag)}</p>` : ''}
+                      <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">${escapeHTML(room.name)}</h3>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="text-xl sm:text-2xl font-bold text-gold tabular-nums">${escapeHTML(room.price)}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-3 pt-1">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-semibold ${statusCfg.bgClass} ${statusCfg.textClass}">
+                      <i data-lucide="${statusCfg.icon}" class="w-3.5 h-3.5 shrink-0"></i>
+                      <span>${escapeHTML(status)}</span>
+                    </span>
+                    <span class="text-xs text-[#8891A5]">Cochera privada incluida</span>
+                  </div>
+
+                  <p class="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
+                    ${escapeHTML(room.description)}
+                  </p>
+
+                  ${room.extraNote ? `<p class="text-xs text-[#8891A5] italic">${escapeHTML(room.extraNote)}</p>` : ''}
+                </div>
+
+                <div class="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row gap-2.5">
+                  ${isFull ? `
+                    <button
+                      type="button"
+                      onclick="window.activatePedraAlert()"
+                      class="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-graphite hover:bg-[#242938] border border-white/[0.12] text-sm font-semibold text-[#E5E7EB] hover:text-gold transition-colors"
+                    >
+                      <i data-lucide="bell" class="w-4 h-4 text-gold shrink-0"></i>
+                      <span>Avisarme cuando se libere</span>
+                    </button>
+                  ` : `
+                    <a
+                      href="https://www.google.com/maps/dir/?api=1&destination=Motel+Pedra,+Av.+Tecnol%C3%B3gico+902,+Ojocaliente,+20263+Aguascalientes,+Ags."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian text-sm font-semibold transition-colors"
+                    >
+                      <i data-lucide="navigation" class="w-4 h-4 shrink-0"></i>
+                      <span>Cómo llegar</span>
+                    </a>
+                  `}
+                  <a
+                    href="tel:+524499742929"
+                    class="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-obsidian hover:bg-graphite border border-white/[0.1] text-white text-sm font-semibold transition-colors"
+                  >
+                    <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i>
+                    <span>Llamar</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Render Sección Pública de Fidelización Anónima
+      function renderGuestLoyalty() {
+        const emptyBox = document.getElementById('loyalty-empty-state');
+        const activeBox = document.getElementById('loyalty-active-state');
+        if (!emptyBox || !activeBox) return;
+
+        if (!loyaltyPassData || !loyaltyPassData.code || !loyaltyPassData.pass) {
+          emptyBox.classList.remove('hidden');
+          activeBox.classList.add('hidden');
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+        activeBox.classList.remove('hidden');
+
+        const { code, pass } = loyaltyPassData;
+        const perReward = Number(pass.stampsPerReward) || 5;
+        const cycle = Number(pass.currentCycleStamps) || 0;
+        const visits = Number(pass.visitsCount) || 0;
+        const redeemed = Number(pass.rewardsRedeemed) || 0;
+        const available = Number(pass.rewardsAvailable) || 0;
+
+        document.getElementById('loyalty-active-code').textContent = code;
+        document.getElementById('loyalty-progress-label').textContent = `${cycle} / ${perReward} visitas`;
+        document.getElementById('loyalty-totals-label').textContent = `Visitas acumuladas: ${visits} · Recompensas canjeadas: ${redeemed}`;
+
+        const stampsGrid = document.getElementById('loyalty-stamps-grid');
+        stampsGrid.innerHTML = Array.from({ length: perReward }, (_, idx) => {
+          const filled = idx < cycle;
+          return `
+            <div class="aspect-square rounded-xl border flex flex-col items-center justify-center gap-1 transition-colors ${
+              filled
+                ? 'bg-gold/15 border-gold text-gold'
+                : 'bg-charcoal border-white/[0.1] text-[#6E7687]'
+            }">
+              <i data-lucide="${filled ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+              <span class="text-[11px] font-bold tabular-nums">${idx + 1}</span>
+            </div>
+          `;
+        }).join('');
+
+        const rewardBanner = document.getElementById('loyalty-reward-banner');
+        const rewardText = document.getElementById('loyalty-reward-text');
+        if (available > 0) {
+          rewardBanner.classList.remove('hidden');
+          rewardText.textContent = available === 1
+            ? '¡Tienes 1 recompensa lista! Menciona este código en recepción para tu hora extra o $150 MXN de descuento.'
+            : `¡Tienes ${available} recompensas listas! Menciona este código en recepción al ingresar.`;
+        } else {
+          rewardBanner.classList.add('hidden');
+        }
+      }
+
+      function formatPromoDate(iso) {
+        if (!iso) return '';
+        try {
+          return new Date(iso).toLocaleString('es-MX', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          });
+        } catch {
+          return iso;
+        }
+      }
+
+      function renderPromoHistory() {
+        const list = document.getElementById('admin-promo-history-list');
+        if (!list) return;
+        if (!promoHistory || promoHistory.length === 0) {
+          list.innerHTML = '<p class="text-xs text-[#8891A5]">Aún no hay promociones registradas en la base de datos.</p>';
+          return;
+        }
+        list.innerHTML = promoHistory.map((item) => `
+          <div class="bg-obsidian border ${item.isActive ? 'border-gold/45' : 'border-white/[0.08]'} rounded-xl p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span class="${item.isActive ? 'text-gold font-semibold' : 'text-[#8891A5]'}">
+                ${item.isActive ? 'Vigente actual' : 'Publicada'} · ${escapeHTML(formatPromoDate(item.publishedAt))}
+              </span>
+              ${!item.isActive ? `
+                <button
+                  type="button"
+                  data-republish-id="${item.id}"
+                  class="republish-promo-btn text-xs font-semibold text-gold hover:underline"
+                >
+                  Re-publicar
+                </button>
+              ` : ''}
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-white leading-snug">${escapeHTML(item.title)}</p>
+            <p class="text-xs text-[#A1A8B8] leading-relaxed">${escapeHTML(item.description)}</p>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.republish-promo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = Number(btn.getAttribute('data-republish-id'));
+            const found = promoHistory.find((p) => Number(p.id) === targetId);
+            if (!found) return;
+            pushMutationToServer(
+              { promo: { title: found.title, description: found.description } },
+              'Promoción re-publicada',
+              'Se restauró en el sitio y quedó registrada en el historial.'
+            );
+          });
+        });
+      }
+
+      async function fetchPromoHistory() {
+        if (!adminToken) return;
+        try {
+          const res = await fetch('/api/promotions', {
+            headers: { 'Authorization': `Bearer ${adminToken}` }
+          });
+          if (res.status === 401) {
+            lockAdminSession('Sesión expirada. Ingresa nuevamente el PIN.');
+            return;
+          }
+          if (!res.ok) return;
+          const data = await res.json();
+          promoHistory = Array.isArray(data.promotions) ? data.promotions : [];
+          renderPromoHistory();
+        } catch {
+          // Silencioso en caso de red intermitente
+        }
+      }
+
+      function renderAdminLoyaltyStats(stats) {
+        if (!stats) return;
+        document.getElementById('stat-passes').textContent = String(stats.totalPasses ?? 0);
+        document.getElementById('stat-visits').textContent = String(stats.totalVisits ?? 0);
+        document.getElementById('stat-redeemed').textContent = String(stats.totalRedeemed ?? 0);
+      }
+
+      function renderAdminLoyaltyResult() {
+        const box = document.getElementById('admin-loyalty-result');
+        if (!box) return;
+        if (!adminLoyaltyPass || !adminLoyaltyCode) {
+          box.classList.add('hidden');
+          return;
+        }
+        box.classList.remove('hidden');
+        const perReward = Number(adminLoyaltyPass.stampsPerReward) || 5;
+        const available = Number(adminLoyaltyPass.rewardsAvailable) || 0;
+        document.getElementById('admin-loyalty-found-code').textContent = adminLoyaltyCode;
+        document.getElementById('admin-loyalty-cycle').textContent = `${adminLoyaltyPass.currentCycleStamps} / ${perReward} sellos`;
+        document.getElementById('admin-loyalty-total-visits').textContent = `Visitas totales: ${adminLoyaltyPass.visitsCount}`;
+        document.getElementById('admin-loyalty-available').textContent = `Recompensas disponibles: ${available}`;
+        document.getElementById('admin-loyalty-redeemed-count').textContent = `Canjeadas: ${adminLoyaltyPass.rewardsRedeemed}`;
+        document.getElementById('admin-loyalty-redeem-btn').disabled = available < 1;
+      }
+
+      async function fetchAdminLoyaltyStats() {
+        if (!adminToken) return;
+        try {
+          const res = await fetch('/api/loyalty/stats', {
+            headers: { 'Authorization': `Bearer ${adminToken}` }
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.stats) renderAdminLoyaltyStats(data.stats);
+        } catch {
+          // Silencioso
+        }
+      }
+
+      function setAdminTab(tabName) {
+        activeAdminTab = tabName;
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-admin-tab') === tabName;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.className = `admin-tab-btn min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            isActive
+              ? 'bg-gold text-obsidian'
+              : 'text-[#A1A8B8] hover:text-white hover:bg-charcoal'
+          }`;
+        });
+        document.querySelectorAll('[data-admin-panel]').forEach((panel) => {
+          const show = panel.getAttribute('data-admin-panel') === tabName;
+          panel.classList.toggle('hidden', !show);
+        });
+        if (tabName === 'promos') fetchPromoHistory();
+        if (tabName === 'loyalty') fetchAdminLoyaltyStats();
+      }
+
+      // Render Panel de Administración (cuando está autenticado)
+      function renderAdminControls() {
+        if (!adminToken) return;
+
+        const badge = document.getElementById('admin-storage-badge');
+        if (badge) {
+          badge.textContent = storageEngine === 'postgres'
+            ? 'AWS RDS / PostgreSQL'
+            : 'Almacenamiento Local';
+        }
+
+        const envNotice = document.getElementById('admin-env-pin-notice');
+        const dbSecurityControls = document.getElementById('admin-db-security-controls');
+        if (envNotice && dbSecurityControls) {
+          envNotice.classList.toggle('hidden', !hasEnvPin);
+          dbSecurityControls.classList.toggle('hidden', hasEnvPin);
+        }
+
+        document.querySelectorAll('.traffic-btn').forEach((btn) => {
+          const lvl = btn.getAttribute('data-level');
+          const active = state.occupancy === lvl;
+          btn.className = `traffic-btn min-h-[52px] px-4 py-3 rounded-xl border text-left transition-all flex items-center gap-2.5 text-sm font-semibold ${
+            active
+              ? 'bg-graphite border-gold text-white ring-1 ring-gold/50'
+              : 'bg-obsidian border-white/[0.1] text-[#A1A8B8] hover:text-white hover:border-white/25'
+          }`;
+        });
+
+        const container = document.getElementById('admin-rooms-controls');
+        const statuses = ['Disponible', 'Pocas unidades', 'Llena'];
+        container.innerHTML = ROOMS_CATALOG.map((room) => {
+          const current = state.roomStatuses[room.id] || 'Disponible';
+          return `
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold text-white">${escapeHTML(room.name)}</p>
+                <p class="text-xs text-[#8891A5] tabular-nums">${escapeHTML(room.price)}</p>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 shrink-0">
+                ${statuses.map((st) => {
+                  const isActive = current === st;
+                  const activeStyle = st === 'Disponible'
+                    ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                    : st === 'Pocas unidades'
+                    ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                    : 'bg-red-500/20 border-red-400 text-red-300';
+                  return `
+                    <button
+                      type="button"
+                      data-room-id="${room.id}"
+                      data-status="${st}"
+                      class="room-status-btn min-h-[40px] px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap ${
+                        isActive ? activeStyle : 'bg-charcoal border-white/[0.08] text-[#A1A8B8] hover:text-white'
+                      }"
+                    >
+                      ${st === 'Pocas unidades' ? 'Pocas' : st}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.room-status-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const roomId = btn.getAttribute('data-room-id');
+            const newStatus = btn.getAttribute('data-status');
+            pushMutationToServer(
+              { roomStatuses: { [roomId]: newStatus } },
+              'Disponibilidad actualizada',
+              'Todos los dispositivos conectados ya ven el nuevo estado.'
+            );
+          });
+        });
+
+        const titleInput = document.getElementById('admin-promo-title');
+        const descInput = document.getElementById('admin-promo-desc');
+        if (document.activeElement !== titleInput) titleInput.value = state.promo.title;
+        if (document.activeElement !== descInput) descInput.value = state.promo.description;
+        setAdminTab(activeAdminTab);
+      }
+
+      function renderAll() {
+        renderLiveStatusBar();
+        renderAlertButton();
+        renderPromo();
+        renderRooms();
+        renderGuestLoyalty();
+        renderAdminControls();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function handleAlertSubscribe(forceEnable = false) {
+        if (alertsEnabled && !forceEnable) {
+          alertsEnabled = false;
+          localStorage.setItem(ALERTS_KEY, 'false');
+          renderAlertButton();
+          if (window.lucide) lucide.createIcons();
+          showToast('Alertas desactivadas', 'Ya no recibirás avisos automáticos de disponibilidad.', 'gold');
+          return;
+        }
+
+        if ('Notification' in window && Notification.permission === 'default') {
+          try {
+            await Notification.requestPermission();
+          } catch {
+            // Continuar con alertas visuales tipo toast
+          }
+        }
+
+        alertsEnabled = true;
+        localStorage.setItem(ALERTS_KEY, 'true');
+        renderAlertButton();
+        if (window.lucide) lucide.createIcons();
+
+        const msg = state.occupancy === 'red'
+          ? 'Te avisaremos en este dispositivo en cuanto pase a Disponibilidad Inmediata.'
+          : 'Alertas activas: recibirás aviso en pantalla y notificación cuando recepción actualice la disponibilidad.';
+        showToast('Alertas de disponibilidad activas', msg, 'green');
+      }
+
+      window.activatePedraAlert = () => handleAlertSubscribe(true);
+      document.getElementById('alert-subscribe-btn').addEventListener('click', () => handleAlertSubscribe(false));
+
+      const modal = document.getElementById('admin-modal');
+      const pinForm = document.getElementById('admin-pin-form');
+      const pinInput = document.getElementById('admin-pin-input');
+      const pinError = document.getElementById('admin-pin-error');
+      const pinHeading = document.getElementById('admin-pin-heading');
+      const pinSubheading = document.getElementById('admin-pin-subheading');
+      const pinSubmit = document.getElementById('admin-pin-submit');
+      const forgotWrap = document.getElementById('admin-forgot-wrap');
+      const recoveryForm = document.getElementById('admin-recovery-form');
+      const recoveryError = document.getElementById('admin-recovery-error');
+      const setupRecoveryBox = document.getElementById('admin-setup-recovery-box');
+      const setupRecoveryValue = document.getElementById('admin-setup-recovery-value');
+      const adminControls = document.getElementById('admin-controls');
+
+      function updatePinFormMode() {
+        if (adminConfigured) {
+          pinHeading.textContent = 'Acceso exclusivo para Gerencia y Recepción';
+          pinSubheading.textContent = 'Ingresa el PIN de seguridad para actualizar disponibilidad, promociones y sellos en todos los dispositivos.';
+          pinSubmit.textContent = 'Desbloquear Panel';
+          forgotWrap.classList.toggle('hidden', hasEnvPin);
+        } else {
+          pinHeading.textContent = 'Configura el PIN de Recepción (Primer Uso)';
+          pinSubheading.textContent = 'Aún no hay un PIN registrado en la base de datos. Elige tu PIN de 4 a 12 dígitos para proteger el panel.';
+          pinSubmit.textContent = 'Guardar PIN y Entrar';
+          forgotWrap.classList.add('hidden');
+        }
+      }
+
+      function showAuthSubView(viewName) {
+        pinForm.classList.toggle('hidden', viewName !== 'pin');
+        recoveryForm.classList.toggle('hidden', viewName !== 'recovery');
+        setupRecoveryBox.classList.toggle('hidden', viewName !== 'setup-recovery');
+        adminControls.classList.toggle('hidden', viewName !== 'controls');
+      }
+
+      function lockAdminSession(message) {
+        adminToken = null;
+        showAuthSubView('pin');
+        pinInput.value = '';
+        if (message) {
+          pinError.textContent = message;
+          pinError.classList.remove('hidden');
+        } else {
+          pinError.classList.add('hidden');
+        }
+      }
+
+      async function openAdminModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        await fetchRemoteState(true);
+
+        if (adminToken) {
+          showAuthSubView('controls');
+          renderAdminControls();
+          if (window.lucide) lucide.createIcons();
+        } else {
+          updatePinFormMode();
+          showAuthSubView('pin');
+          pinInput.value = '';
+          pinError.classList.add('hidden');
+          recoveryError.classList.add('hidden');
+          setTimeout(() => pinInput.focus(), 60);
+        }
+      }
+
+      function closeAdminModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('open-admin-btn').addEventListener('click', openAdminModal);
+      document.getElementById('close-admin-btn').addEventListener('click', closeAdminModal);
+      document.getElementById('admin-done-btn').addEventListener('click', closeAdminModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeAdminModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeAdminModal();
+        }
+      });
+
+      document.getElementById('admin-open-recovery-btn').addEventListener('click', () => {
+        recoveryError.classList.add('hidden');
+        document.getElementById('admin-recovery-code').value = '';
+        document.getElementById('admin-recovery-new-pin').value = '';
+        document.getElementById('admin-recovery-confirm-pin').value = '';
+        showAuthSubView('recovery');
+        if (!hasRecoveryConfigured) {
+          recoveryError.textContent = 'Aún no hay clave guardada en la BD. Puedes definir ADMIN_RECOVERY_CODE en las variables de entorno del servidor.';
+          recoveryError.classList.remove('hidden');
+        }
+        setTimeout(() => document.getElementById('admin-recovery-code').focus(), 50);
+      });
+
+      document.getElementById('admin-back-to-pin-btn').addEventListener('click', () => {
+        showAuthSubView('pin');
+        setTimeout(() => pinInput.focus(), 50);
+      });
+
+      pinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pin = pinInput.value.trim();
+        if (pin.length < 4) {
+          pinError.textContent = 'El PIN debe tener al menos 4 caracteres.';
+          pinError.classList.remove('hidden');
+          return;
+        }
+
+        pinSubmit.disabled = true;
+        const wasSetup = !adminConfigured;
+        const endpoint = adminConfigured ? '/api/admin/login' : '/api/admin/setup';
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok || !data.token) {
+            pinError.textContent = data.error || 'No se pudo validar el PIN.';
+            pinError.classList.remove('hidden');
+            pinInput.value = '';
+            pinInput.focus();
+            if (res.status === 409) {
+              adminConfigured = true;
+              updatePinFormMode();
+            }
+            return;
+          }
+
+          adminConfigured = true;
+          if (typeof data.hasRecoveryConfigured === 'boolean') {
+            hasRecoveryConfigured = data.hasRecoveryConfigured;
+          }
+          adminToken = data.token;
+          pinError.classList.add('hidden');
+
+          if (wasSetup && data.recoveryCode) {
+            setupRecoveryValue.textContent = data.recoveryCode;
+            showAuthSubView('setup-recovery');
+          } else {
+            showAuthSubView('controls');
+            renderAdminControls();
+          }
+          if (window.lucide) lucide.createIcons();
+        } catch {
+          pinError.textContent = 'Error de conexión con el servidor.';
+          pinError.classList.remove('hidden');
+        } finally {
+          pinSubmit.disabled = false;
+        }
+      });
+
+      document.getElementById('admin-copy-setup-recovery-btn').addEventListener('click', async () => {
+        const code = setupRecoveryValue.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(code);
+          showToast('Clave copiada', 'Guárdala en un lugar seguro para futuras recuperaciones.', 'gold');
+        } catch {
+          showToast('Clave lista', `Copia manualmente: ${code}`, 'gold');
+        }
+      });
+
+      document.getElementById('admin-continue-after-setup-btn').addEventListener('click', () => {
+        showAuthSubView('controls');
+        renderAdminControls();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      recoveryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const recoveryCode = document.getElementById('admin-recovery-code').value.trim().toUpperCase();
+        const newPin = document.getElementById('admin-recovery-new-pin').value.trim();
+        const confirmPin = document.getElementById('admin-recovery-confirm-pin').value.trim();
+
+        if (newPin.length < 4 || newPin.length > 12) {
+          recoveryError.textContent = 'El nuevo PIN debe tener entre 4 y 12 caracteres.';
+          recoveryError.classList.remove('hidden');
+          return;
+        }
+        if (newPin !== confirmPin) {
+          recoveryError.textContent = 'Los nuevos PIN no coinciden.';
+          recoveryError.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('admin-recovery-submit');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/admin/recover-pin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ recoveryCode, newPin })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.token) {
+            recoveryError.textContent = data.error || 'No se pudo restablecer el PIN.';
+            recoveryError.classList.remove('hidden');
+            return;
+          }
+          adminToken = data.token;
+          recoveryError.classList.add('hidden');
+          showAuthSubView('controls');
+          renderAdminControls();
+          if (window.lucide) lucide.createIcons();
+          showToast('PIN restablecido', 'Tu nuevo PIN ya está activo en la base de datos.', 'green');
+        } catch {
+          recoveryError.textContent = 'Error de conexión con el servidor.';
+          recoveryError.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('admin-change-pin-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const currentPin = document.getElementById('admin-current-pin').value.trim();
+        const newPin = document.getElementById('admin-new-pin').value.trim();
+        const confirmPin = document.getElementById('admin-confirm-new-pin').value.trim();
+        const errEl = document.getElementById('admin-change-pin-error');
+
+        if (newPin.length < 4 || newPin.length > 12) {
+          errEl.textContent = 'El nuevo PIN debe tener entre 4 y 12 caracteres.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (newPin !== confirmPin) {
+          errEl.textContent = 'La confirmación del nuevo PIN no coincide.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('admin-change-pin-submit');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/admin/change-pin', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${adminToken}`
+            },
+            body: JSON.stringify({ currentPin, newPin })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401 && !data.error?.includes('actual')) {
+            lockAdminSession('Sesión expirada. Ingresa nuevamente.');
+            return;
+          }
+          if (!res.ok) {
+            errEl.textContent = data.error || 'No se pudo actualizar el PIN.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (data.token) adminToken = data.token;
+          errEl.classList.add('hidden');
+          e.target.reset();
+          showToast('PIN actualizado', 'El nuevo PIN de recepción se guardó correctamente.', 'green');
+        } catch {
+          errEl.textContent = 'Error de red al cambiar el PIN.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('admin-regen-recovery-btn').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const btn = document.getElementById('admin-regen-recovery-btn');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/admin/regenerate-recovery', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${adminToken}`
+            },
+            body: JSON.stringify({})
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            lockAdminSession('Sesión expirada. Ingresa nuevamente.');
+            return;
+          }
+          if (!res.ok || !data.recoveryCode) {
+            showToast('Error', data.error || 'No se pudo generar la clave.', 'red');
+            return;
+          }
+          hasRecoveryConfigured = true;
+          document.getElementById('admin-new-recovery-value').textContent = data.recoveryCode;
+          document.getElementById('admin-new-recovery-output').classList.remove('hidden');
+          showToast('Nueva clave generada', 'Guarda la nueva clave de respaldo en un lugar seguro.', 'gold');
+        } catch {
+          showToast('Error de red', 'No se pudo conectar con el servidor.', 'red');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('admin-copy-new-recovery-btn').addEventListener('click', async () => {
+        const val = document.getElementById('admin-new-recovery-value').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast('Clave copiada', 'Clave de recuperación copiada al portapapeles.', 'gold');
+        } catch {
+          showToast('Clave lista', val, 'gold');
+        }
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setAdminTab(btn.getAttribute('data-admin-tab'));
+        });
+      });
+
+      document.getElementById('admin-refresh-promos-btn').addEventListener('click', fetchPromoHistory);
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        lockAdminSession('');
+        updatePinFormMode();
+        pinInput.focus();
+      });
+
+      document.querySelectorAll('.traffic-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextLevel = btn.getAttribute('data-level');
+          pushMutationToServer(
+            { occupancy: nextLevel },
+            'Semáforo actualizado',
+            'El estado general ya está sincronizado para todos los dispositivos.'
+          );
+        });
+      });
+
+      document.getElementById('admin-save-promo-btn').addEventListener('click', () => {
+        const title = document.getElementById('admin-promo-title').value.trim();
+        const description = document.getElementById('admin-promo-desc').value.trim();
+        if (!title || !description) {
+          showToast('Campos requeridos', 'Ingresa tanto el título como la descripción de la promoción.', 'red');
+          return;
+        }
+        pushMutationToServer(
+          { promo: { title, description } },
+          'Promoción publicada',
+          'La Promoción del Día se publicó y guardó en el historial.'
+        );
+      });
+
+      document.getElementById('admin-reset-promo-btn').addEventListener('click', () => {
+        pushMutationToServer(
+          { promo: { ...DEFAULT_PROMO } },
+          'Promoción restaurada',
+          'Se restableció la promoción predeterminada y se guardó en el historial.'
+        );
+      });
+
+      // --- Eventos Públicos de Fidelidad Anónima (Sin PII) ---
+      document.getElementById('loyalty-create-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('loyalty-create-btn');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/loyalty/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({})
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.code || !data.pass) {
+            showToast('No se pudo generar', data.error || 'Intenta nuevamente.', 'red');
+            return;
+          }
+          saveLoyaltyPassLocally(data.code, data.pass);
+          renderGuestLoyalty();
+          if (window.lucide) lucide.createIcons();
+          showToast('Pase discreto creado', `Tu código anónimo es ${data.code}. No contiene ningún dato personal.`, 'gold');
+        } catch {
+          showToast('Error de conexión', 'No pudimos conectar con el servidor.', 'red');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      async function queryGuestLoyaltyCode(code) {
+        const res = await fetch('/api/loyalty/status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.pass) {
+          throw new Error(data.error || 'No se encontró ese código.');
+        }
+        saveLoyaltyPassLocally(data.code || code.toUpperCase(), data.pass);
+        renderGuestLoyalty();
+        if (window.lucide) lucide.createIcons();
+        return data;
+      }
+
+      document.getElementById('loyalty-lookup-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('loyalty-code-input');
+        const code = input.value.trim().toUpperCase();
+        if (!code) return;
+        const btn = document.getElementById('loyalty-lookup-submit');
+        btn.disabled = true;
+        try {
+          await queryGuestLoyaltyCode(code);
+          input.value = '';
+          showToast('Pase cargado', 'Sellos actualizados de forma anónima.', 'green');
+        } catch (err) {
+          showToast('Código no encontrado', err.message, 'red');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('loyalty-refresh-btn').addEventListener('click', async () => {
+        if (!loyaltyPassData?.code) return;
+        try {
+          await queryGuestLoyaltyCode(loyaltyPassData.code);
+          showToast('Sellos actualizados', 'Estado sincronizado con recepción.', 'gold');
+        } catch (err) {
+          showToast('Error al actualizar', err.message, 'red');
+        }
+      });
+
+      document.getElementById('loyalty-copy-btn').addEventListener('click', async () => {
+        if (!loyaltyPassData?.code) return;
+        try {
+          await navigator.clipboard.writeText(loyaltyPassData.code);
+          showToast('Código copiado', `${loyaltyPassData.code} listo para compartir en recepción.`, 'gold');
+        } catch {
+          showToast('Tu código', loyaltyPassData.code, 'gold');
+        }
+      });
+
+      document.getElementById('loyalty-forget-btn').addEventListener('click', () => {
+        loyaltyPassData = null;
+        try {
+          localStorage.removeItem(LOYALTY_STORAGE_KEY);
+        } catch {
+          // Ignorar
+        }
+        renderGuestLoyalty();
+        if (window.lucide) lucide.createIcons();
+        showToast('Ocultado de este navegador', 'Tu código ya no es visible aquí, pero tus sellos siguen seguros si anotas tu clave.', 'gold');
+      });
+
+      // --- Eventos de Fidelidad en Recepción (Admin) ---
+      document.getElementById('admin-loyalty-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const codeInput = document.getElementById('admin-loyalty-code');
+        const code = codeInput.value.trim().toUpperCase();
+        if (!code) return;
+        const btn = document.getElementById('admin-loyalty-check-btn');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/loyalty/status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.pass) {
+            adminLoyaltyPass = null;
+            adminLoyaltyCode = '';
+            renderAdminLoyaltyResult();
+            showToast('Pase no encontrado', data.error || 'Verifica el código PDR-XXXX-XXXX.', 'red');
+            return;
+          }
+          adminLoyaltyCode = data.code || code;
+          adminLoyaltyPass = data.pass;
+          renderAdminLoyaltyResult();
+        } catch {
+          showToast('Error de red', 'No se pudo consultar el código.', 'red');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('admin-loyalty-stamp-btn').addEventListener('click', async () => {
+        if (!adminToken || !adminLoyaltyCode) return;
+        const btn = document.getElementById('admin-loyalty-stamp-btn');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/loyalty/stamp', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${adminToken}`
+            },
+            body: JSON.stringify({ code: adminLoyaltyCode })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            lockAdminSession('Sesión expirada.');
+            return;
+          }
+          if (!res.ok || !data.pass) {
+            showToast('Error', data.error || 'No se pudo registrar el sello.', 'red');
+            return;
+          }
+          adminLoyaltyPass = data.pass;
+          if (data.stats) renderAdminLoyaltyStats(data.stats);
+          renderAdminLoyaltyResult();
+          if (loyaltyPassData?.code === adminLoyaltyCode) {
+            saveLoyaltyPassLocally(adminLoyaltyCode, data.pass);
+            renderGuestLoyalty();
+            if (window.lucide) lucide.createIcons();
+          }
+          showToast('Sello agregado', `${adminLoyaltyCode} ahora tiene ${data.pass.currentCycleStamps}/${data.pass.stampsPerReward} sellos.`, 'green');
+        } catch {
+          showToast('Error de red', 'No se pudo conectar con el servidor.', 'red');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('admin-loyalty-redeem-btn').addEventListener('click', async () => {
+        if (!adminToken || !adminLoyaltyCode) return;
+        const btn = document.getElementById('admin-loyalty-redeem-btn');
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/loyalty/redeem', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${adminToken}`
+            },
+            body: JSON.stringify({ code: adminLoyaltyCode })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            lockAdminSession('Sesión expirada.');
+            return;
+          }
+          if (!res.ok || !data.pass) {
+            showToast('No se pudo canjear', data.error || 'Sin recompensas disponibles.', 'red');
+            return;
+          }
+          adminLoyaltyPass = data.pass;
+          if (data.stats) renderAdminLoyaltyStats(data.stats);
+          renderAdminLoyaltyResult();
+          if (loyaltyPassData?.code === adminLoyaltyCode) {
+            saveLoyaltyPassLocally(adminLoyaltyCode, data.pass);
+            renderGuestLoyalty();
+            if (window.lucide) lucide.createIcons();
+          }
+          showToast('Recompensa canjeada', `Beneficio aplicado al código ${adminLoyaltyCode}.`, 'gold');
+        } catch {
+          showToast('Error de red', 'No se pudo conectar con el servidor.', 'red');
+        } finally {
+          renderAdminLoyaltyResult();
+        }
+      });
+
+      // Selector de foto en Hero (Fachada / Cocheras reales)
+      document.querySelectorAll('.hero-photo-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const heroImg = document.getElementById('hero-main-img');
+          const heroCap = document.getElementById('hero-img-caption');
+          if (!heroImg || !heroCap) return;
+          heroImg.style.display = '';
+          heroImg.src = tab.getAttribute('data-hero-src');
+          heroImg.alt = tab.getAttribute('data-hero-alt');
+          heroCap.textContent = tab.getAttribute('data-hero-caption');
+
+          document.querySelectorAll('.hero-photo-tab').forEach((t) => {
+            const active = t === tab;
+            t.className = `hero-photo-tab px-2.5 py-1 rounded-md text-xs transition-colors whitespace-nowrap ${
+              active ? 'font-semibold bg-gold text-obsidian' : 'font-medium text-[#D1D5DB] hover:text-white'
+            }`;
+          });
+        });
+      });
+
+      // Inicialización
+      renderAll();
+      setupRealtimeSync();
+      if (loyaltyPassData?.code) {
+        queryGuestLoyaltyCode(loyaltyPassData.code).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-motel_pedra}
+      POSTGRES_USER: ${POSTGRES_USER:-motel_pedra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en tu archivo .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-motel_pedra} -d ${POSTGRES_DB:-motel_pedra}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-motel_pedra}:${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en tu archivo .env}@db:5432/${POSTGRES_DB:-motel_pedra}
+      PGSSLMODE: disable
+      ADMIN_PIN: ${ADMIN_PIN:-}
+      ADMIN_RECOVERY_CODE: ${ADMIN_RECOVERY_CODE:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+
+volumes:
+  pgdata:
